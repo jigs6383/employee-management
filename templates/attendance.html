@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Daily Tracking</p>
+    <h2>Attendance</h2>
+  </div>
+</header>
+
+<section class="panel">
+  <form method="post" class="attendance-form">
+    {% if current_user.role in ["admin", "hr"] %}
+    <label>
+      Employee
+      <select name="employee_id">
+        {% for employee in employees %}
+        <option value="{{ employee.id }}">{{ employee.name }} - {{ employee.department }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    <label>
+      Status
+      <select name="status">
+        {% for status in statuses %}
+        <option value="{{ status }}">{{ status }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Note
+      <input name="note" placeholder="Optional note">
+    </label>
+    <button type="submit">Mark Attendance</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-title">
+    <h3>Attendance Records</h3>
+    <span>{{ attendance_records|length }} shown</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Date</th>
+          <th>Check In</th>
+          <th>Status</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in attendance_records %}
+        <tr>
+          <td>{{ row.employee.name }}</td>
+          <td>{{ row.date }}</td>
+          <td>{{ row.check_in.strftime("%H:%M:%S") }}</td>
+          <td><span class="status">{{ row.status }}</span></td>
+          <td>{{ row.note or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No attendance records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

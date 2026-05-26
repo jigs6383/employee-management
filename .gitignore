@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Flask instance folder
+instance/employee_management.db
+
+# Environment files
+.env
+
+# Editor files
+.vscode/
+*.swp
+.DS_Store

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h2>Dashboard</h2>
+  </div>
+  <a class="button" href="{{ url_for('attendance') }}">Mark Attendance</a>
+</header>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span>Total Employees</span>
+    <strong>{{ employees_count }}</strong>
+  </article>
+  <article class="stat-card">
+    <span>Today Attendance</span>
+    <strong>{{ today_count }}</strong>
+  </article>
+  <article class="stat-card">
+    <span>Departments</span>
+    <strong>{{ departments }}</strong>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="section-title">
+    <h3>Recent Attendance</h3>
+    <a href="{{ url_for('attendance') }}">View all</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Check In</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_attendance %}
+        <tr>
+          <td>{{ row.employee.name }}</td>
+          <td>{{ row.date }}</td>
+          <td><span class="status">{{ row.status }}</span></td>
+          <td>{{ row.check_in.strftime("%H:%M:%S") }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No attendance yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
